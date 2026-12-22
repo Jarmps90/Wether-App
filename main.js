@@ -25,15 +25,6 @@ const getWether = async () => {
 async function displayWether() {
     const weatherInfo = await getWether();
 
-  class Forecast {
-    constructor(date, condidions, minTemp, maxTemp) {
-      this.date = date;
-      this.condidions = condidions;
-      this.minTemp = minTemp;
-      this.maxTemp = maxTemp;
-    }
-  }
-
     const getTodayWeather = () => {
         const address = weatherInfo.address;
         const curretnTemp = weatherInfo.currentConditions.temp;
@@ -51,7 +42,6 @@ async function displayWether() {
 
     const displayForecast = () => {
         const forecast = getForecast();
-      console.log(forecast);
 
         forecast.forEach((el) => {
             const date = el.datetime;
@@ -59,8 +49,6 @@ async function displayWether() {
             const tempMin = el.tempmin;
             const tempMax = el.tempmax;
 
-	  const element = new Forecast(date, condidions, tempMin, tempMax);
-	  console.log(element);
         });
     };
 
