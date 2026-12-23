@@ -12,7 +12,7 @@ const getInfo = () => {
   return url
 }
 
-const getWether = async () => {
+const getWeather = async () => {
   try {
     const response = await fetch(getInfo())
     const weatherInfo = await response.json()
@@ -22,8 +22,8 @@ const getWether = async () => {
   }
 }
 
-async function displayWether() {
-  const weatherInfo = await getWether()
+async function displayWeather() {
+  const weatherInfo = await getWeather()
 
   class Forecast {
     constructor(date, condidions, minTemp, maxTemp) {
@@ -55,12 +55,6 @@ async function displayWether() {
 
   const getForecast = () => {
     const forecast = weatherInfo.days.slice(0, 3)
-
-    return forecast
-  }
-
-  const displayForecast = () => {
-    const forecast = getForecast()
     let weatherForecast = []
 
     forecast.forEach((el) => {
@@ -72,14 +66,15 @@ async function displayWether() {
       const element = new Forecast(date, condidions, tempMin, tempMax)
       weatherForecast.push(element);
     })
-    console.log(weatherForecast);
-  }
-  function getForecastEl(forecast) {
-    const today = getTodayWeather()
-    console.log(today, forecast)
+    return weatherForecast;
   }
 
-  displayForecast()
+  function getForecastEl() {
+    const today = getTodayWeather()
+    const forecast = getForecast()
+  }
+
+  getForecastEl()
 }
 
-button.addEventListener("click", displayWether)
+button.addEventListener("click", displayWeather)
