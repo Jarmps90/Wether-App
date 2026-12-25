@@ -1,6 +1,7 @@
 import createElement from "./elements.js"
 createElement()
 const button = document.getElementById("searchBtn")
+const container = document.getElementById("container")
 
 const getInfo = () => {
   const country = document.getElementById("search").value
@@ -23,6 +24,7 @@ const getWeather = async () => {
 }
 
 async function displayWeather() {
+  
   const weatherInfo = await getWeather()
 
   class Forecast {
@@ -59,20 +61,88 @@ async function displayWeather() {
 
     forecast.forEach((el) => {
       const date = el.datetime
-      const condidions = el.conditions
+      const conditions = el.conditions
       const tempMin = el.tempmin
       const tempMax = el.tempmax
 
-      const element = new Forecast(date, condidions, tempMin, tempMax)
+      const element = new Forecast(date, conditions, tempMin, tempMax)
       weatherForecast.push(element);
     })
     return weatherForecast;
   }
 
   function getForecastEl() {
-    const today = getTodayWeather()
-    const forecast = getForecast()
+    const container = document.getElementById("container")
+    const eldiv = document.getElementById("weather-el")
+    
+    eldiv.innerHTML = ""
+
+    const dpToday = () => {
+      const today = getTodayWeather()
+      const currnetWeather = document.createElement("div")
+      const address = document.createElement("p")
+      const curretnTemp = document.createElement("p")
+      const conditions = document.createElement("p")
+      const feelslike = document.createElement("p")
+
+      address.textContent = today.address
+      curretnTemp.textContent = today.current + "℃" 
+      conditions.textContent = today.conditions
+      feelslike.textContent = `Feels like ${today.feelslike} + ℃`
+
+      currnetWeather.appendChild(address)
+      currnetWeather.appendChild(curretnTemp)
+      currnetWeather.appendChild(conditions)
+      currnetWeather.appendChild(feelslike)
+      eldiv.appendChild(currnetWeather)
+      container.appendChild(eldiv)
+    }
+
+    const createForcast = () => {
+      const forecast = getForecast()
+      console.log(forecast)
+
+      forecast.forEach((el) => {
+	const date = el.date
+	const conditions = el.condidions
+	const minTemp = el.minTemp
+	const maxTemp = el.maxTemp
+
+	dpForecast(date, conditions, minTemp, maxTemp)
+      })
+
+
+    }
+
+    dpToday()
+    createForcast()
   }
+
+  function dpForecast(date, conditions, tempMin, tempMax) {
+    const eldiv = document.getElementById("weather-el")
+    const forecastDiv = document.createElement("div")
+    const dateEl = document.createElement("p")
+    const conditionsEl = document.createElement("p")
+    const tempMinEl = document.createElement("p")
+    const tempMaxEl = document.createElement("p")
+    const weatherDate = new Date(date)
+
+    const options = {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    }
+
+    dateEl.textContent = weatherDate.toLocaleDateString("en-US", options)
+    conditionsEl.textContent = conditions
+    tempMinEl.textContent = tempMin
+    tempMaxEl.textContent = tempMax
+
+    forecastDiv.append(dateEl, conditionsEl, tempMinEl, tempMaxEl)
+    eldiv.appendChild(forecastDiv)
+    container.appendChild(eldiv)
+  }
+
 
   getForecastEl()
 }
