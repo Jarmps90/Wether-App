@@ -3,10 +3,22 @@
   display: grid;
 }
 
+#today-weather {
+  border: solid black 1px;
+}
+
+.forecast-h2 {
+  grid-area: heading;
+}
+
 #weather-forecast {
   display: grid;
+  grid-template-areas: "heading heading heading";
+  gap: 10px;
 
   > div {
-    grid-template-rows: 1fr;
+    border: solid black 1px;
+    padding: 10px;
   }
 }
+
