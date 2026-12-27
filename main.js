@@ -85,7 +85,7 @@ async function displayWeather() {
     const dpToday = () => {
       const today = getTodayWeather()
       const currnetWeather = document.createElement("div")
-      const address = document.createElement("p")
+      const address = document.createElement("h2")
       const curretnTemp = document.createElement("p")
       const conditions = document.createElement("p")
       const feelslike = document.createElement("p")
