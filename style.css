@@ -1,0 +1,12 @@
+#weather-el {
+  width: 600px;
+  display: grid;
+}
+
+#weather-forecast {
+  display: grid;
+
+  > div {
+    grid-template-rows: 1fr;
+  }
+}
