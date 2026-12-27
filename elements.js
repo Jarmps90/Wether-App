@@ -21,7 +21,11 @@ export function createSearch() {
 export function createElements() {
   const div = document.getElementById("weather-el")
   const forecast = document.createElement("div")
+  const heading = document.createElement("h2")
 
+  heading.textContent = "Next 3 days"
+  heading.className = "forecast-h2"
   forecast.id = "weather-forecast"
+  forecast.appendChild(heading)
   div.appendChild(forecast)
 }
