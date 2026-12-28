@@ -43,9 +43,21 @@ const getWeather = async () => {
   }
 }
 
+const getDate = () => {
+  const newDate = new Date()
+  const options = {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }
+
+  return newDate.toLocaleDateString("en-US", options)
+}
+
 async function displayWeather() {
   const weatherInfo = await getWeather()
   const weatherEl = document.getElementById("weather-el")
+  const newDate = getDate()
 
   if (weatherEl) {
     weatherEl.innerHTML = ""
@@ -84,12 +96,14 @@ async function displayWeather() {
 
     const dpToday = () => {
       const today = getTodayWeather()
+      const dateEl = document.createElement("h2")
       const currnetWeather = document.createElement("div")
       const address = document.createElement("h2")
       const curretnTemp = document.createElement("p")
       const conditions = document.createElement("p")
       const feelslike = document.createElement("p")
 
+      dateEl.textContent = newDate 
       currnetWeather.id = "today-weather"
       address.textContent = today.address
       curretnTemp.textContent = today.current + "℃"
@@ -100,6 +114,7 @@ async function displayWeather() {
       currnetWeather.appendChild(curretnTemp)
       currnetWeather.appendChild(conditions)
       currnetWeather.appendChild(feelslike)
+      eldiv.appendChild(dateEl)
       eldiv.appendChild(currnetWeather)
       container.appendChild(eldiv)
     }
