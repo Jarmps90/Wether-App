@@ -1,0 +1,26 @@
+{
+  "name": "wether-app",
+  "version": "1.0.0",
+  "description": "The Oding project's wether app.",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jarmps90/Wether-App.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Jarmps90/Wether-App/issues"
+  },
+  "homepage": "https://github.com/Jarmps90/Wether-App#readme",
+  "devDependencies": {
+    "webpack": "^5.114.4",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
+  }
+}

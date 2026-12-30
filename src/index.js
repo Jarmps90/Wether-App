@@ -1,3 +1,4 @@
+import "./style.css"
 import { createElements } from "./elements.js"
 import { createSearch } from "./elements.js"
 createSearch()
