@@ -7,9 +7,9 @@ const button = document.getElementById("searchBtn")
 const container = document.getElementById("container")
 
 class Forecast {
-  constructor(date, condidions, minTemp, maxTemp) {
+  constructor(date, conditions, minTemp, maxTemp) {
     this.date = date
-    this.condidions = condidions
+    this.conditions = conditions
     this.minTemp = minTemp
     this.maxTemp = maxTemp
   }
@@ -38,6 +38,7 @@ const getWeather = async () => {
   try {
     const response = await fetch(getInfo())
     const weatherInfo = await response.json()
+    console.log(weatherInfo)
     return weatherInfo
   } catch (err) {
     console.log(err)
@@ -68,7 +69,7 @@ async function displayWeather() {
   const getTodayWeather = () => {
     const address = weatherInfo.address
     const curretnTemp = weatherInfo.currentConditions.temp
-    const conditions = weatherInfo.currentConditions.conditions
+    const conditions = weatherInfo.currentConditions.icon
     const feelsLike = weatherInfo.currentConditions.feelslike
 
     const todayWeather = new Today(address, curretnTemp, conditions, feelsLike)
@@ -81,7 +82,7 @@ async function displayWeather() {
 
     forecast.forEach((el) => {
       const date = el.datetime
-      const conditions = el.conditions
+      const conditions = el.icon
       const tempMin = el.tempmin
       const tempMax = el.tempmax
 
@@ -101,14 +102,16 @@ async function displayWeather() {
       const currnetWeather = document.createElement("div")
       const address = document.createElement("h2")
       const curretnTemp = document.createElement("p")
-      const conditions = document.createElement("p")
+      const conditions = document.createElement("img")
       const feelslike = document.createElement("p")
 
       dateEl.textContent = newDate 
       currnetWeather.id = "today-weather"
       address.textContent = today.address
       curretnTemp.textContent = today.current + "℃"
-      conditions.textContent = today.conditions
+      import(`./assets/2nd Set - Color/${today.conditions}.svg`).then((el) => {
+	conditions.src = el.default
+      })
       feelslike.textContent = `Feels like ${today.feelslike} + ℃`
 
       currnetWeather.appendChild(address)
@@ -125,7 +128,7 @@ async function displayWeather() {
 
       forecast.forEach((el) => {
         const date = el.date
-        const conditions = el.condidions
+        const conditions = el.conditions
         const minTemp = el.minTemp
         const maxTemp = el.maxTemp
 
@@ -142,7 +145,7 @@ async function displayWeather() {
     const eldiv = document.getElementById("weather-el")
     const forecastDiv = document.createElement("div")
     const dateEl = document.createElement("p")
-    const conditionsEl = document.createElement("p")
+    const conditionsEl = document.createElement("img")
     const tempMinEl = document.createElement("p")
     const tempMaxEl = document.createElement("p")
     const weatherDate = new Date(date)
@@ -155,7 +158,9 @@ async function displayWeather() {
 
     forecastDiv.classList.add(date)
     dateEl.textContent = weatherDate.toLocaleDateString("en-US", options)
-    conditionsEl.textContent = conditions
+    import(`./assets/2nd Set - Color/${conditions}.svg`).then((el) => {
+      conditionsEl.src = el.default 
+    })
     tempMinEl.textContent = tempMin
     tempMaxEl.textContent = tempMax
 
